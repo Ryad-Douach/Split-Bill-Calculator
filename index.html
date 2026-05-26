@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partage de Facture - Split Bill Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>💸 Partage de Facture</h1>
+        <p>Divisez votre addition facilement entre amis</p>
+    </header>
+
+    <section id="calculateur">
+        <h2>Calculateur de Partage</h2>
+        
+        <div class="input-group">
+            <label for="montant">Montant Total (€)</label>
+            <input type="number" id="montant" placeholder="100.00" min="0" step="0.01" value="100">
+        </div>
+
+        <div class="input-group">
+            <label for="pourboire">Pourboire (€)</label>
+            <div class="pourboire-container">
+                <input type="number" id="pourboire" placeholder="0.00" min="0" step="0.01" value="0">
+                <span class="euro-display">€</span>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>Comment partager?</label>
+            <div class="mode-selector">
+                <button type="button" class="mode-btn active" data-mode="couples">Couples & Solos</button>
+                <button type="button" class="mode-btn" data-mode="simple">Personnes</button>
+            </div>
+        </div>
+
+        <div id="couples-mode" class="mode-content active">
+            <div class="input-group">
+                <label for="couples">👥 Couples</label>
+                <input type="number" id="couples" placeholder="0" min="0" step="1" value="2">
+            </div>
+
+            <div class="input-group">
+                <label for="personnes">👤 Personnes Seules</label>
+                <input type="number" id="personnes" placeholder="0" min="0" step="1" value="0">
+            </div>
+
+            <div class="info-text">
+                <span id="totalPayeurs">2 comptes payeurs</span>
+            </div>
+        </div>
+
+        <div id="simple-mode" class="mode-content">
+            <div class="input-group">
+                <label for="personnesSimple">Nombre de Personnes</label>
+                <input type="number" id="personnesSimple" placeholder="4" min="1" step="1" value="4">
+            </div>
+        </div>
+
+        <div class="results">
+            <div class="result-card">
+                <span class="result-label">Total à Payer</span>
+                <span class="result-value" id="totalPayer">€ 100.00</span>
+            </div>
+
+            <div class="result-card highlight" id="prixCouple" style="display: none;">
+                <span class="result-label">Par Couple</span>
+                <span class="result-value big" id="parCouple">€ 50.00</span>
+            </div>
+
+            <div class="result-card highlight" id="prixPersonne" style="display: none;">
+                <span class="result-label">Par Personne</span>
+                <span class="result-value big" id="parPersonne">€ 25.00</span>
+            </div>
+
+            <div class="result-card highlight" id="prixPersonneSimple" style="display: none;">
+                <span class="result-label">Par Personne</span>
+                <span class="result-value big" id="parPersonneSimple">€ 50.00</span>
+            </div>
+        </div>
+
+        <button class="copy-btn" id="copyBtn">📋 Copier les résultats</button>
+    </section>
+
+    <section id="details">
+        <h2>Résumé Détaillé</h2>
+        <div class="details-container">
+            <div class="detail-row">
+                <span>Montant HT:</span>
+                <span id="detailHT">100.00 €</span>
+            </div>
+            <div class="detail-row">
+                <span>Pourboire:</span>
+                <span id="detailPourboire">10.00 €</span>
+            </div>
+            <div class="detail-row total">
+                <span>Total TTC:</span>
+                <span id="detailTotal">110.00 €</span>
+            </div>
+            <div class="detail-row">
+                <span>Nombre de personnes:</span>
+                <span id="detailPersonnes">4</span>
+            </div>
+            <div class="detail-row highlight-row">
+                <span>Par personne:</span>
+                <span id="detailParPersonne">27.50 €</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>💡 Partagez facilement vos factures | Version 2024</p>
+        <p>Créé par <a href="mailto:douach.ryad@gmail.com">Douach Ryad</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
